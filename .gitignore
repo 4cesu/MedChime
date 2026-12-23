@@ -1,0 +1,23 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+
+# Local machine and IDE
+local.properties
+.idea/
+*.iml
+.DS_Store
+.claude/
+
+# Secrets: never commit
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pepk
+keystore.properties
+.env
+.env.*

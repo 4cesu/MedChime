@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedChime screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:3px solid #1b6fff;outline-offset:3px}
+body{font-family:Figtree,sans-serif;background:#e3e6ea;color:#27212a;padding:28px 16px 48px}
+.intro{max-width:1168px;margin:0 auto 28px}.intro h1{font-size:26px}.intro p{margin-top:6px;line-height:1.5;max-width:70ch}
+#m{display:grid;grid-template-columns:repeat(auto-fit,370px);gap:36px 29px;justify-content:center}
+section>h2{font-size:19px;margin-bottom:10px}
+.ph{--sky:#d5e8fb;--navy:#1d2550;--ink:#1d2550;--soft:#465080;--card:#fff;--red:#d42c4e;--line:#b3cbe4;--on:#fff;--dim:#c3cdf0;--mid:#36407a;
+ position:relative;width:370px;height:800px;border-radius:40px;overflow:hidden;background:var(--sky);color:var(--ink);display:flex;flex-direction:column}
+.dark{--sky:#2b3768;--navy:#0d1230;--ink:#f1f5ff;--soft:#c3cdf0;--card:#46548f;--line:#5b69a5;--mid:#2b3768}
+header{padding:28px 22px 6px;display:flex;justify-content:space-between;align-items:center;min-height:82px}
+h3{font-size:26px;font-weight:700}
+.txt{font-weight:700;font-size:17px;min-height:48px;padding:0 4px}
+header .txt:not([style*=color]){width:72px}header .txt:last-child{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 22px 4px}
+.chips button{min-height:48px;padding:0 18px;border-radius:24px;font-weight:600;font-size:16px;box-shadow:inset 0 0 0 2px var(--ink)}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--sky);box-shadow:none}
+.row{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;min-height:64px;padding:0 22px;font-size:17px}
+.row time{font-weight:600}.row b{display:block;font-weight:700}.row span{font-size:15px}
+.nav{display:flex;margin-top:auto;flex:none;background:var(--navy);color:var(--dim)}
+.nav.cap{border-radius:46px 46px 0 0;padding-top:6px}
+.nav button{flex:1;min-height:66px;font-size:13px;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px}
+.nav svg,.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav [aria-current]{color:#fff}
+.later{background:var(--navy);color:#fff;flex:1;border-radius:46px 46px 0 0;display:flex;flex-direction:column}
+.now{position:relative;z-index:2;height:0}
+.seam{position:absolute;left:14px;right:14px;background:var(--card);border-radius:60px}
+.red{background:var(--red);color:#fff;font-weight:700;font-size:18px;min-height:54px;border-radius:27px;text-align:center;width:100%}
+.big{min-height:62px;border-radius:31px;font-size:20px}
+.pair{display:flex;align-items:center;gap:12px}.pair b{display:block;font-size:19px;font-weight:700}.pair span{font-size:15px}
+.tick{margin-left:auto;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);display:grid;place-items:center;flex:none}
+.thumb{width:58px;height:58px;border-radius:29px;background:var(--sky);display:grid;place-items:center;flex:none}
+.med{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:9px 22px;font-size:15px}
+.med .thumb{background:var(--card)}.med b{display:block;font-size:18px}.med em{font-style:normal;font-weight:700;text-align:right}
+.warn{background:#ffe08a;color:#3d2c00;border-radius:16px;padding:6px 12px;font-weight:700}
+.f{padding:9px 22px}.f label,.f .l{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.in{background:var(--card);border-radius:18px;min-height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:600;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.group{margin:8px 14px;background:var(--card);border-radius:28px;padding:4px 18px}
+.group>*{width:100%;display:flex;align-items:center;gap:12px;min-height:60px;font-size:17px;font-weight:600;padding:8px 0}
+.group>*+*{border-top:1.5px solid var(--line)}.group small{display:block;font-size:15px;font-weight:500;color:var(--soft);line-height:1.35}
+.group .r{margin-left:auto;font-weight:600;font-size:15px;text-align:right;flex:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:6px 18px;justify-items:center;font-weight:600;font-size:15px}
+.cal small{font-size:13px;color:var(--soft)}
+.cal button{width:44px;height:38px;border-radius:19px;text-align:center}
+.full{background:var(--navy);color:#fff}.half{background:linear-gradient(90deg,var(--navy) 50%,#fff 50%);color:transparent;position:relative}
+.half i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:var(--navy)}.half i::before{content:"";position:absolute;width:24px;height:22px;border-radius:11px;background:#fff}.half i span{position:relative}
+.sel{outline:3px solid var(--red);outline-offset:1px}
+.key{display:flex;gap:16px;padding:4px 22px 6px;font-size:14px;font-weight:500}.key span{display:flex;align-items:center;gap:6px}.key i{width:26px;height:16px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--navy)}
+.sheet{position:absolute;inset:auto 0 0;background:var(--card);border-radius:46px 46px 0 0;padding:30px 22px 26px;z-index:4}
+.shade{position:absolute;inset:0;background:#0d1230a8;z-index:3}
+.sheet h3{font-size:25px;line-height:1.2}.sheet p{font-size:17px;line-height:1.45;margin-top:10px}
+.ghost{min-height:56px;width:100%;text-align:center;font-weight:700;font-size:18px}
+.t{font-size:66px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.page{margin:4px 22px;background:#fff;color:#1d2550;border-radius:4px;padding:18px 16px;font-size:13px;line-height:1.45}
+.page h4{font-size:19px}.page table{width:100%;border-collapse:collapse;margin:10px 0}.page th,.page td{text-align:left;padding:6px 2px;border-bottom:1px solid #b3cbe4;font-variant-numeric:tabular-nums}
+.mid{display:flex;flex-direction:column;align-items:center;text-align:center}
+</style>
+</head>
+<body>
+<div class="intro"><h1>MedChime screens, style B</h1><p>Drawings only, so the buttons do nothing here. Names, medicines and dates are made up.</p></div>
+<main id="m"></main>
+<script>
+const cap=(w,r=45,x='#d42c4e')=>`<svg width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="31" y="6" width="38" height="88" rx="19" fill="#fff" stroke="#8d96a3" stroke-width="1.5"/><path d="M31 50V25a19 19 0 0 1 38 0V50Z" fill="${x}"/><rect x="38" y="16" width="6" height="26" rx="3" fill="#fff" opacity=".5"/></g></svg>`;
+const tab=(w,f='#fff')=>`<svg width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="53" r="38" fill="#8d96a3"/><circle cx="50" cy="49" r="38" fill="${f}"/><path d="M50 18v62" stroke="#8d96a3" stroke-width="3"/></svg>`;
+const ico=(d,c='')=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ${c}><path d="${d}"/></svg>`;
+const CK='M5 13l5 5 9-11',GO='M9 5l7 7-7 7',BL='#5b9ae0',AM='#ffe2b0';
+const nav=(n,c='cap')=>`<nav class="nav ${c}" aria-label="Main">${[['Today','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Medicines','M8 4a4 4 0 0 1 8 0v16a4 4 0 0 1-8 0zM8 12h8'],['History','M5 20V10M12 20V4M19 20v-7'],['Settings','M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4']].map(([t,d],i)=>`<button ${i==n?'aria-current="page"':''}>${ico(d)}${t}</button>`).join('')}</nav>`;
+const chips=(a,on=0)=>`<div class="chips">${a.map((x,i)=>`<button aria-pressed="${i==on}">${x}</button>`).join('')}</div>`;
+const row=(t,n,s,p)=>`<div class="row"><time>${t}</time><div><b>${n}</b><span>${s}</span></div>${p}</div>`;
+const P=['Everyone','Ana','Ben'];
+const today=d=>`<header><h3>Thursday</h3></header>${chips(P)}<div style="padding:8px 0 118px">${row('8:00 AM','Metformin','Ana, taken 8:04',tab(36))}${row('8:00 AM','Amlodipine','Ana, <b style="display:inline">missed</b>',tab(36,AM))}</div>
+<div class="now"><div class="seam" style="top:-108px;padding:18px 20px 16px"><div style="font-weight:600;font-size:16px;padding-left:8px;margin-bottom:8px">Ben, due now at 1:00 PM</div>
+${[['Amoxicillin','1 capsule, with food',cap(50)],['Vitamin D','1 tablet',tab(42,AM)]].map(([n,s,p])=>`<div class="pair" style="margin-bottom:8px"><div class="thumb">${p}</div><div><b>${n}</b><span>${s}</span></div><button class="tick" aria-label="Mark ${n} as taken">${ico(CK)}</button></div>`).join('')}<button class="red">Take both</button></div></div>
+<div class="later" style="padding-top:146px">${row('8:00 PM','Metformin','Ana, 1 tablet',tab(36))}${row('8:00 PM','Omega-3','Ben, 1 capsule',cap(40,45,BL))}${row('9:00 PM','Amoxicillin','Ben, 1 capsule',cap(40))}${nav(0,'')}</div>`;
+const med=(p,n,s,r)=>`<button class="med" style="width:100%"><div class="thumb">${p}</div><div><b>${n}</b>${s}</div>${r}</button>`;
+const li=(t,s,r='')=>`<button><div>${t}${s?`<small>${s}</small>`:''}</div><span class="r">${r||ico(GO)}</span></button>`;
+const ok=(t,s,good,fix)=>`<div><span style="width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;${good?'background:#1d2550;color:#fff':'background:#ffe08a;color:#3d2c00;font-weight:800;font-size:20px'}">${good?ico(CK,'style="width:20px"'):'!'}</span><div>${t}<small>${s}</small></div>${fix?`<button class="r" style="min-height:48px;color:#b01e3d;font-weight:700;font-size:17px;padding-left:8px">Fix</button>`:''}</div>`;
+const day=n=>{if(n==24)return`<button style="box-shadow:inset 0 0 0 2px var(--navy)">24</button>`;if(n>24)return`<button>${n}</button>`;if([4,11,18].includes(n))return`<button class="half ${n==18?'sel':''}"><i><span>${n}</span></i></button>`;return`<button class="full">${n}</button>`};
+const S=[
+['First day, nothing added',`<header><h3>Today</h3></header><div class="mid" style="padding:70px 30px 0">${cap(170,90)}<h3 style="margin-top:18px">Add your first medicine</h3><p style="font-size:18px;line-height:1.45;margin:10px 0 26px">MedChime will ring at each dose and keep ringing until you answer.</p><button class="red big">Add medicine</button></div>${nav(0)}`],
+['Today, two due at once',today()],
+['Today, dark mode',today(),'dark'],
+['Alarm, two due at once',`<div class="mid" style="padding-top:50px;height:290px;flex:none"><div class="t">1:00 PM</div><div style="font-size:21px;font-weight:600;margin-top:8px">Medicine for Ben</div></div><div class="now"><div class="seam" style="top:-118px;padding:20px 22px">${[['Amoxicillin','500 mg, 1 capsule, with food',cap(78)],['Vitamin D','1000 IU, 1 tablet',tab(66,AM)]].map(([n,s,p],i)=>`<div class="pair" style="${i?'margin-top:12px':''}"><div class="thumb" style="width:88px;height:88px;border-radius:44px">${p}</div><div style="flex:1"><b style="font-size:21px">${n}</b><span style="font-size:16px">${s}</span></div><button class="tick" aria-label="Mark ${n} as taken">${ico(CK)}</button></div>`).join('')}</div></div><div class="later" style="padding:134px 22px 24px"><button class="red" style="margin-top:auto;min-height:76px;border-radius:38px;font-size:25px">Take both</button><div class="two" style="margin-top:12px">${['Snooze 10 min','Skip both'].map(x=>`<button style="background:var(--mid);min-height:58px;border-radius:29px;text-align:center;font-weight:600;font-size:18px">${x}</button>`).join('')}</div></div>`],
+['Double-dose warning',`<header><h3>Medicines</h3></header>${chips(P,2)}${med(cap(48),'Amoxicillin','1:00 PM and 9:00 PM','')}${med(tab(44),'Paracetamol','Only when needed','')}<div class="shade"></div><div class="sheet"><div class="pair"><div class="thumb" style="width:76px;height:76px;border-radius:38px">${tab(56)}</div><div><b>Paracetamol</b><span>500 mg, for Ben</span></div></div><h3 style="margin-top:18px">Taken less than 2 hours ago</h3><p>Ben’s last dose was at 2:10 PM. You set a gap of 4 hours, which ends at <b>6:10 PM</b>.</p><p>Today: 2 of the 4 doses you set as the most.</p><button class="red big" style="margin-top:22px">Don’t log a dose</button><button class="ghost">Log it anyway</button></div>`],
+['Medicines',`<header><h3>Medicines</h3></header>${chips(P)}<div style="padding-top:8px">${med(tab(44),'Metformin','Ana, 8 AM and 8 PM','<em>14 days<br>left</em>')}${med(tab(44,AM),'Amlodipine','Ana, 8 AM','<em class="warn">5 days left</em>')}${med(cap(48),'Amoxicillin','Ben, until 30 Dec','<em>14 left</em>')}${med(tab(44,AM),'Vitamin D','Ben, 1 PM','<em>30 days<br>left</em>')}${med(cap(48,45,BL),'Omega-3','Ben, 8 PM','<em>40 days<br>left</em>')}${med(tab(44),'Paracetamol','Ben, when needed','<em>12 left</em>')}</div><div style="padding:14px 22px;margin-top:auto"><button class="red big">Add medicine</button></div>${nav(1).replace('margin-top:auto','')}`],
+['Add medicine',`<header><button class="txt">Cancel</button><h3 style="font-size:20px">Add medicine</h3><button class="txt" style="visibility:hidden">Save</button></header><div class="f pair"><button class="thumb" style="width:92px;height:92px;border-radius:46px;background:#fff;color:#1d2550" aria-label="Add a photo of the pill">${ico('M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.500 3.500 0 1 0 0 7a3.500 3.500 0 0 0 0-7z','style="width:34px;height:34px"')}</button><div><b>Add a photo of the pill</b><span>You’ll see it when the alarm rings</span></div></div>
+<div class="f"><span class="l">Medicine name</span><div class="in">Metformin</div></div><div class="f two"><div><span class="l">Strength</span><div class="in">500 mg</div></div><div><span class="l">Each dose</span><div class="in">1 tablet</div></div></div><div class="f"><span class="l">Who takes it</span></div>${chips(['Ana','Ben']).replace('padding','x').replace('class="chips"','class="chips" style="padding-top:0"')}<div class="f"><span class="l">When</span></div>${chips(['Every day','Some days','When needed']).replace('class="chips"','class="chips" style="padding-top:0;gap:6px"').replace(/<button /g,'<button style="padding:0 14px;font-size:15px" ')}<div class="f" style="display:flex;gap:8px;flex-wrap:wrap"><button class="in" style="width:auto">8:00 AM</button><button class="in" style="width:auto">8:00 PM</button><button class="txt">Add time</button></div><div class="later" style="flex:none;margin-top:auto;padding:16px 22px 22px;border-radius:46px 46px 0 0"><button class="red big">Save medicine</button></div>`],
+['History',`<header><h3>December</h3><button class="txt" style="color:#b01e3d">Make report</button></header>${chips(['Ana','Ben'])}<div style="padding:8px 22px 4px;font-size:17px"><b>66 of 69 doses taken</b><br>2 missed, 1 skipped</div><div class="cal">${'S M T W T F S'.split(' ').map(x=>`<small>${x}</small>`).join('')}<i></i><i></i>${Array.from({length:31},(_,i)=>day(i+1)).join('')}</div><div class="key"><span><i style="background:var(--navy)"></i>All taken</span><span><i style="background:linear-gradient(90deg,var(--navy) 50%,transparent 50%)"></i>Some missed or skipped</span></div><div class="later" style="padding-top:20px"><div style="padding:0 22px 2px;font-weight:700;font-size:18px">Friday 18 December</div>${row('8:00 AM','Metformin','Taken 8:02',tab(34))}${row('8:00 AM','Amlodipine','Taken 8:02',tab(34,AM))}${row('8:00 PM','Metformin','Skipped, felt unwell',tab(34))}${nav(2,'')}</div>`],
+['Doctor report',`<header><button class="txt">Back</button><h3 style="font-size:20px">Report</h3><button class="txt" style="visibility:hidden">Back</button></header><div class="f two"><div><span class="l">From</span><button class="in">1 Dec</button></div><div><span class="l">To</span><button class="in">23 Dec</button></div></div><div class="page" style="margin-top:12px"><h4>Medicine report: Ana</h4>1 to 23 December 2026<table><tr><th>Medicine</th><th>Taken</th><th>Missed</th><th>Skipped</th></tr><tr><td>Metformin 500 mg<br>8 AM and 8 PM</td><td>43 of 46</td><td>2</td><td>1</td></tr><tr><td>Amlodipine 5 mg<br>8 AM</td><td>23 of 23</td><td>0</td><td>0</td></tr></table><b>Missed or skipped</b><br>4 Dec, 8 PM: Metformin missed<br>11 Dec, 8 PM: Metformin missed<br>18 Dec, 8 PM: Metformin skipped, felt unwell<p style="margin-top:12px">Recorded by the user in MedChime.</p></div><div class="later" style="flex:none;margin-top:auto;padding:16px 22px 22px"><p style="font-size:15px;line-height:1.4;margin-bottom:12px">Nothing is sent until you choose where to share it.</p><button class="red big">Share PDF</button></div>`],
+['Family profiles',`<header><button class="txt">Back</button><h3 style="font-size:20px">Family</h3><button class="txt" style="visibility:hidden">Back</button></header><p style="padding:4px 22px 10px;font-size:17px;line-height:1.45">This phone rings for everyone here. The alarm always says whose medicine it is.</p><div class="group">${[['A','Ana','2 medicines','#ffd0a6'],['B','Ben','4 medicines','#a9e3cf']].map(([i,n,s,c])=>`<button><span style="width:50px;height:50px;border-radius:25px;background:${c};color:#1d2550;display:grid;place-items:center;font-size:21px;font-weight:800">${i}</span><div>${n}<small>${s}</small></div><span class="r">${ico(GO)}</span></button>`).join('')}</div><div style="padding:14px 22px"><button class="red big">Add person</button></div>${nav(3)}`],
+['Alarm check',`<header><button class="txt">Back</button><h3 style="font-size:20px">Alarm check</h3><button class="txt" style="visibility:hidden">Back</button></header><p style="padding:4px 22px 8px;font-size:21px;font-weight:700;line-height:1.3">1 setting could stop your alarms</p><div class="group">${ok('Battery limits','Your phone may close MedChime to save power',0,1)}${ok('Notifications','Allowed',1)}${ok('Exact alarm times','Allowed',1)}${ok('Full screen when locked','Allowed',1)}${ok('Alarm volume','70%',1)}</div><p style="padding:10px 22px;font-size:16px;line-height:1.45">Lock your phone after you tap the button. The test alarm rings in 10 seconds.</p><div class="later" style="flex:none;margin-top:auto;padding:16px 22px 22px"><button class="red big">Ring a test alarm</button></div>`],
+['Settings',`<header><h3>Settings</h3></header><div class="group">${li('Family','Ana, Ben')}${li('Alarm check','1 setting to fix','<span class="warn">Fix</span>')}</div><div class="group">${li('Alarm sound','Chime')}${li('Ring again','Every 5 minutes, up to 6 times')}${li('Hide medicine names','On the lock screen','Off')}</div><div class="group">${li('Theme','','Same as phone')}${li('Backup','Never saved')}${li('Updates','Version 1.0.0')}</div><button class="txt" style="padding:0 32px;color:#b01e3d">Delete all data</button>${nav(3)}`]];
+m.innerHTML=S.map(([t,h,c])=>`<section><h2>${t}</h2><div class="ph ${c||''}">${h}</div></section>`).join('');
+</script>
+</body>
+</html>

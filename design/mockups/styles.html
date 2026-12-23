@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedChime styles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid #1b6fff;outline-offset:3px}
+body{font-family:Figtree,sans-serif;background:#e3e6ea;color:#27212a;padding:28px 16px 48px}
+.intro,.option{max-width:780px;margin:0 auto}
+.intro h1{font-size:26px}.intro p{margin-top:6px;line-height:1.5}
+.option{margin-top:40px}.option h2{font-size:21px}.option>p{margin:4px 0 16px;line-height:1.5;max-width:65ch}
+.pair{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+.phone{position:relative;width:370px;max-width:100%;height:800px;border-radius:40px;overflow:hidden;display:flex;flex-direction:column}
+.nav{display:flex;margin-top:auto;flex:none}
+.nav button{flex:1;min-height:66px;font-size:13px;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.who{display:flex;gap:8px}.who button{min-height:48px;padding:0 18px;border-radius:24px;font-weight:600;font-size:16px}
+.pill{display:block}
+
+/* A: pill pack */
+.a{font-family:Rubik,sans-serif;background:#f9dfe3;color:#3b1420}
+.a header{padding:28px 20px 14px}.a h3{font-size:30px;font-weight:600;margin-bottom:12px}
+.a .who button{background:#fff}.a .who [aria-pressed=true]{background:#b81f3e;color:#fff}
+.pack{margin:0 14px;background:#d3d9e0;border-radius:26px;padding:6px 14px 10px;box-shadow:inset 0 0 0 3px #e9edf1}
+.strip{display:grid;grid-template-columns:72px 1fr;align-items:center;padding:10px 0}
+.strip+.strip{border-top:3px dashed #b2bbc6}
+.strip time{font-weight:600;font-size:17px;line-height:1.25}.strip time small{display:block;font-weight:500;font-size:14px;color:#46505c}
+.cells{display:flex;gap:10px}.cell{width:112px;text-align:center;font-size:14px;font-weight:500;line-height:1.25;color:#2b333d}
+.bub{width:76px;height:76px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#fff 0 9%,#f3f6f9 22%,#dfe5eb 70%,#c0c9d3);box-shadow:0 3px 0 #a7b1bd;transition:transform .15s}
+.bub:active{transform:translateY(3px) scale(.96)}
+.popped .bub{background:#aab4c0;box-shadow:inset 0 4px 0 #8c97a5;color:#fff}.popped .bub .pill{display:none}
+.bub .tick{display:none;width:38px}.popped .bub .tick{display:block}
+.due{margin:0 -14px;padding:14px;background:#fff}.due .cell{width:auto;display:flex;align-items:center;gap:14px;text-align:left;font-size:15px}
+.due .bub{width:104px;height:104px;margin:0;flex:none}.due b{display:block;font-size:19px;font-weight:600}
+.a .go{margin:14px 14px 0;min-height:62px;border-radius:31px;background:#b81f3e;color:#fff;font-size:20px;font-weight:600}
+.a .nav{color:#6c3b48}.a .nav [aria-current]{color:#b81f3e}
+.al-a{font-family:Rubik,sans-serif;background:#c8274a;color:#fff;align-items:center;text-align:center;padding:44px 22px 24px}
+.al-a .t{font-size:58px;font-weight:600;line-height:1}.al-a .p{font-size:20px;font-weight:500;margin-top:8px}
+.al-a .big{width:252px;height:252px;border-radius:50%;margin:34px 0 26px;display:grid;place-items:center;background:radial-gradient(circle at 34% 26%,#fff 0 7%,#f3f6f9 20%,#dfe5eb 72%,#c0c9d3);box-shadow:0 0 0 14px #d3d9e0,0 0 0 17px #a7b1bd}
+.al-a h3{font-size:30px;font-weight:600}.al-a .d{font-size:19px;margin-top:6px}
+.acts{margin-top:auto;width:100%;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.acts button{min-height:58px;border-radius:29px;font-size:18px;font-weight:600}.acts .yes{grid-column:1/-1;min-height:76px;border-radius:38px;font-size:25px}
+.al-a .yes{background:#fff;color:#9c1733}.al-a .no{box-shadow:inset 0 0 0 2px #fff}
+
+/* B: now line */
+.b{background:#d5e8fb;color:#1d2550}
+.b header{padding:28px 22px 6px;display:flex;justify-content:space-between;align-items:center}.b h3{font-size:26px;font-weight:700}
+.b .who{padding:8px 22px 4px}.b .who button{box-shadow:inset 0 0 0 2px #1d2550}.b .who [aria-pressed=true]{background:#1d2550;color:#fff}
+.row{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;min-height:64px;padding:0 22px;font-size:17px}
+.row time{font-weight:600}.row b{display:block;font-weight:700}.row span{font-size:15px}
+.past{padding:8px 0 78px}
+.later{background:#1d2550;color:#fff;flex:1;border-radius:46px 46px 0 0;padding-top:98px;display:flex;flex-direction:column}
+.now{position:relative;height:0;z-index:2}
+.now>div{position:absolute;left:14px;right:14px;top:-68px;background:#fff;border-radius:78px;min-height:150px;padding:14px 20px 14px 16px;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.now .ph{width:96px;height:118px;border-radius:52px;background:#d5e8fb;display:grid;place-items:center}
+.now b{font-size:21px;font-weight:800;display:block;line-height:1.15}.now span{font-size:16px}
+.now button{margin-top:8px;min-height:50px;width:100%;border-radius:25px;background:#d42c4e;color:#fff;font-weight:700;font-size:18px}
+.now .done button{background:#d5e8fb;color:#1d2550}
+.b .nav{color:#c3cdf0}.b .nav [aria-current]{color:#fff}
+.al-b{background:#d5e8fb;color:#1d2550;text-align:center}
+.al-b .up{flex:none;height:340px;padding-top:52px}.al-b .t{font-size:66px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.al-b .p{font-size:21px;font-weight:600;margin-top:8px}
+.al-b .mid{height:0;position:relative;z-index:2}.al-b .mid div{position:absolute;left:50%;top:-104px;width:264px;margin-left:-132px;height:208px;border-radius:104px;background:#fff;display:grid;place-items:center}
+.al-b .down{flex:1;background:#1d2550;color:#fff;border-radius:46px 46px 0 0;padding:124px 22px 24px;display:flex;flex-direction:column}
+.al-b h3{font-size:29px;font-weight:800}.al-b .d{font-size:18px;margin-top:4px}
+.al-b .yes{background:#d42c4e;color:#fff}.al-b .no{background:#36407a}
+
+/* C: pharmacy label */
+.c{background:#fff;color:#201318;font-family:Archivo,sans-serif}
+.c header{background:#d92f4c;color:#fff;padding:26px 20px 18px}
+.c .head{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600}
+.c .t{font-size:74px;font-weight:800;font-stretch:112%;line-height:.95;letter-spacing:-.03em;margin:14px 0 2px;white-space:nowrap}
+.c .sub{font-size:19px;font-weight:600}
+.lab{padding:18px 20px 16px;display:grid;grid-template-columns:1fr 92px;gap:8px 12px;align-items:center;border-bottom:3px solid #201318}
+.lab h3{font-size:29px;font-weight:800;line-height:1.05}.lab p{font-size:18px;font-weight:500;margin-top:5px}
+.stick{display:inline-block;background:#ffd23f;font-size:17px;font-weight:700;padding:7px 12px;border-radius:4px}
+.lab .go{grid-column:1/-1;min-height:62px;border-radius:10px;background:#201318;color:#fff;font-size:21px;font-weight:700;margin-top:6px}
+.lab.done .go{background:#fff;color:#201318;box-shadow:inset 0 0 0 3px #201318}
+.line{display:grid;grid-template-columns:82px 1fr auto;gap:8px;align-items:center;min-height:61px;padding:0 20px;font-size:17px;border-bottom:1px solid #cfc6c9}
+.line time{font-weight:700}.line b{font-weight:700;display:block}.line span{font-size:15px}
+.c .nav [aria-current]{color:#b81f3e}
+.al-c{background:#ffd23f;padding:16px;gap:14px}
+.al-c .paper{background:#fff;border-radius:14px;overflow:hidden;flex:1;display:flex;flex-direction:column}
+.al-c .band{background:#d92f4c;color:#fff;padding:22px 20px 16px}.al-c .t{margin:4px 0 0;font-size:66px}
+.al-c .pic{flex:1;display:grid;place-items:center;border-bottom:3px solid #201318}
+.al-c .txt{padding:16px 20px}.al-c h3{font-size:34px;font-weight:800;line-height:1.05}.al-c .d{font-size:20px;font-weight:500;margin:6px 0 12px}
+.al-c .acts button{border-radius:10px}.al-c .yes{background:#201318;color:#fff}.al-c .no{background:#fff}.al-c .acts{margin:0;gap:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intro"><h1>MedChime: pick a style</h1><p>Each style shows the Today screen and the alarm. Tap the dose or its button on a Today screen to try it. Names and medicines are made up.</p></div>
+<main id="m"></main>
+<script>
+const cap=(w,r=45,x='#d92f4c',y='#fff')=>`<svg class="pill" width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="31" y="6" width="38" height="88" rx="19" fill="${y}" stroke="#8d96a3" stroke-width="1.5"/><path d="M31 50V25a19 19 0 0 1 38 0V50Z" fill="${x}"/><rect x="38" y="16" width="6" height="26" rx="3" fill="#fff" opacity=".5"/></g></svg>`;
+const tab=(w,f='#fff')=>`<svg class="pill" width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="53" r="38" fill="#8d96a3"/><circle cx="50" cy="49" r="38" fill="${f}"/><path d="M50 18v62" stroke="#8d96a3" stroke-width="3"/></svg>`;
+const tick='<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>';
+const nav=`<nav class="nav" aria-label="Main">${[['Today','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['Medicines','M8 4a4 4 0 0 1 8 0v16a4 4 0 0 1-8 0zM8 12h8'],['History','M5 20V10M12 20V4M19 20v-7'],['Settings','M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4']].map(([n,d],i)=>`<button ${i?'':'aria-current="page"'}><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('')}</nav>`;
+const who=`<div class="who"><button aria-pressed="true">Everyone</button><button aria-pressed="false">Ana</button><button aria-pressed="false">Ben</button></div>`;
+const acts=`<div class="acts"><button class="yes">Taken</button><button class="no">Snooze 10 min</button><button class="no">Skip</button></div>`;
+const cell=(p,n,w,d)=>`<div class="cell ${d?'popped':''}"><button class="bub" aria-label="${n}, ${w}">${p}${tick}</button>${n}<br>${w}</div>`;
+const A=`<div class="phone a"><header><h3>Today</h3>${who}</header>
+<div class="pack"><div class="strip"><time>8 AM<small>Taken 8:04</small></time><div class="cells">${cell(tab(48),'Metformin','Ana',1)}${cell(tab(48,'#ffe2b0'),'Amlodipine','Ana',1)}</div></div>
+<div class="strip due" style="display:block"><div class="cell" id="ad"><button class="bub" aria-label="Amoxicillin, Ben">${cap(76)}${tick}</button><div><span class="s">Due now, 1:00 PM</span><b>Amoxicillin</b>500 mg, 1 capsule<br>For Ben, with food</div></div></div>
+<div class="strip"><time>8 PM<small>Later</small></time><div class="cells">${cell(tab(48),'Metformin','Ana')}${cell(cap(54,45,'#3f7fc4'),'Omega-3','Ben')}</div></div></div>
+<button class="go" id="ag">Mark as taken</button>${nav}</div>
+<div class="phone al-a"><div class="t">1:00 PM</div><div class="p">Medicine for Ben</div><div class="big">${cap(190)}</div><h3>Amoxicillin</h3><div class="d">500 mg, 1 capsule<br>Take with food</div>${acts}</div>`;
+const row=(t,n,s,r)=>`<div class="row"><time>${t}</time><div><b>${n}</b><span>${s}</span></div>${r}</div>`;
+const B=`<div class="phone b"><header><h3>Thursday</h3></header>${who}
+<div class="past">${row('8:00 AM','Metformin','Ana, taken 8:04',tab(36))}${row('8:00 AM','Amlodipine','Ana, taken 8:04',tab(36,'#ffe2b0'))}</div>
+<div class="now"><div id="bd"><div class="ph">${cap(92,20)}</div><div><b>Amoxicillin</b><span class="s">Ben, due now</span><button id="bg">Mark as taken</button></div></div></div>
+<div class="later">${row('8:00 PM','Metformin','Ana, 1 tablet',tab(36))}${row('8:00 PM','Omega-3','Ben, 1 capsule',cap(40,45,'#5b9ae0'))}${row('9:00 PM','Atorvastatin','Ben, 1 tablet',tab(36))}${nav}</div></div>
+<div class="phone al-b"><div class="up"><div class="t">1:00 PM</div><div class="p">Medicine for Ben</div></div><div class="mid"><div>${cap(190,90)}</div></div><div class="down"><h3>Amoxicillin</h3><div class="d">500 mg, 1 capsule, with food</div>${acts}</div></div>`;
+const line=(t,n,s,r)=>`<div class="line"><time>${t}</time><div><b>${n}</b><span>${s}</span></div><span>${r}</span></div>`;
+const C=`<div class="phone c"><header><div class="head"><span>Everyone</span><span>Thu 24 Dec</span></div><div class="t">1:00 PM</div><div class="sub s">Due now for Ben</div></header>
+<div class="lab" id="cd"><div><h3>Amoxicillin</h3><p>500 mg, 1 capsule</p></div>${cap(92)}<div><span class="stick">Take with food</span></div><button class="go" id="cg">Mark as taken</button></div>
+${line('8:00 AM','Metformin','Ana','Taken 8:04')}${line('8:00 AM','Amlodipine','Ana','Taken 8:04')}${line('8:00 PM','Metformin','Ana','Later')}${line('8:00 PM','Omega-3','Ben','Later')}${nav}</div>
+<div class="phone c al-c"><div class="paper"><div class="band"><div class="sub">Medicine for Ben</div><div class="t">1:00 PM</div></div><div class="pic">${cap(210,68)}</div><div class="txt"><h3>Amoxicillin</h3><div class="d">500 mg, 1 capsule</div><span class="stick">Take with food</span></div></div>${acts}</div>`;
+m.innerHTML=[['A','Pill pack','Your day is a blister pack. Taking a dose pops its bubble, so an empty bubble means done.',A],['B','Now line','The screen is split like a capsule. Above the seam is done, below is later, and the dose due now sits on the seam.',B],['C','Pharmacy label','Looks like the label on a medicine box. The biggest text, and the least decoration.',C]].map(([k,t,d,h])=>`<section class="option" id="${k}"><h2>${k}. ${t}</h2><p>${d}</p><div class="pair">${h}</div></section>`).join('');
+const wire=(box,btn,cls,due)=>{const b=document.getElementById(box),g=document.getElementById(btn),s=b.querySelector('.s')||b.parentNode.querySelector('.s');const f=()=>{const on=b.classList.toggle(cls);g.textContent=on?'Undo':'Mark as taken';s.textContent=on?'Taken 1:00 PM':due};g.onclick=f;const u=b.querySelector('.bub');if(u)u.onclick=f};
+wire('ad','ag','popped','Due now, 1:00 PM');wire('bd','bg','done','Ben, due now');wire('cd','cg','done','Due now for Ben');
+</script>
+</body>
+</html>
